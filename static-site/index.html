@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Static Site on Netlify</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Static Website on Netlify</h1>
+  <p>Experiment 10: HTML, CSS and JavaScript deployed with no server</p>
+</header>
+<main>
+  <section class="card">
+    <h2>What is a static site?</h2>
+    <p>Pages are pre-built files (HTML, CSS, JS) served directly from a CDN. Netlify publishes them on every Git push.</p>
+  </section>
+  <section class="card">
+    <h2>Live clock (runs in your browser)</h2>
+    <p id="clock" class="big"></p>
+  </section>
+  <section class="card">
+    <h2>Visit counter (localStorage)</h2>
+    <p>You have opened this page <strong id="visits">0</strong> time(s) in this browser.</p>
+  </section>
+</main>
+<footer><p>Deployed with Netlify</p></footer>
+<script src="script.js"></script>
+</body>
+</html>

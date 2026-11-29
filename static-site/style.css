@@ -1,0 +1,6 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; color: #333; }
+header { background: #00ad9f; color: #fff; padding: 28px 20px; text-align: center; }
+main { max-width: 760px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+.card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.big { font-size: 2rem; font-weight: bold; margin: 0; }
+footer { text-align: center; padding: 20px; color: #777; }

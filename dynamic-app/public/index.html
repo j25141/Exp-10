@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic App on Heroku</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; }
+  header { background: #430098; color: #fff; padding: 26px; text-align: center; }
+  main { max-width: 700px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+  .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+  input { padding: 10px; width: 65%; border: 1px solid #bbb; border-radius: 6px; }
+  button { padding: 10px 16px; border: 0; border-radius: 6px; background: #430098; color: #fff; cursor: pointer; }
+  li { margin: 6px 0; } small { color: #777; }
+</style>
+</head>
+<body>
+<header><h1>Dynamic Website on Heroku</h1><p>Express server with live API data</p></header>
+<main>
+  <section class="card">
+    <h2>Server info</h2>
+    <pre id="info">Loading...</pre>
+  </section>
+  <section class="card">
+    <h2>Guestbook</h2>
+    <input id="text" placeholder="Write a message" maxlength="200">
+    <button id="send">Post</button>
+    <ul id="list"></ul>
+  </section>
+</main>
+<script>
+  async function loadInfo() {
+    const r = await fetch('/api/info');
+    document.getElementById('info').textContent = JSON.stringify(await r.json(), null, 2);
+  }
+  async function loadMessages() {
+    const msgs = await (await fetch('/api/messages')).json();
+    document.getElementById('list').innerHTML = msgs
+      .map((m) => `<li>${m.text.replace(/</g, '&lt;')} <small>${new Date(m.at).toLocaleTimeString()}</small></li>`)
+      .join('');
+  }
+  document.getElementById('send').onclick = async () => {
+    const input = document.getElementById('text');
+    await fetch('/api/messages', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: input.value }),
+    });
+    input.value = '';
+    loadMessages();
+  };
+  loadInfo(); loadMessages();
+</script>
+</body>
+</html>
